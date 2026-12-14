@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">TVBox</string>
+    <string name="preview_loading_hint">即将播放</string>
+    <string name="preview_episode_hint">%1$s %2$s</string>
+    <string name="fullscreen_play">全屏播放</string>
+    <string name="favorite">收藏</string>
+    <string name="favorited">已收藏</string>
+    <string name="auto_next_on">连播：开</string>
+    <string name="auto_next_off">连播：关</string>
+    <string name="auto_next_toast_on">已开启播完自动下一集</string>
+    <string name="auto_next_toast_off">已关闭播完自动下一集</string>
+    <string name="auto_next_switching">已自动播放下一集：%1$s</string>
+    <string name="auto_next_last_episode">已是最后一集，播放完毕</string>
+    <string name="episode_failed">当前剧集播放失败</string>
+    <string name="retry_episode">重新解析</string>
+    <string name="other_sources">切换来源</string>
+    <string name="episode_list">剧集列表</string>
+    <string name="group_episode_missing">新线路未匹配到当前剧集，从首集开始播放</string>
+    <string name="proxy_test_url">测试地址（仅用于本次测试）</string>
+    <string name="default_probe_url" translatable="false">https://www.google.com/</string>
+    <string name="invalid_saved_proxy">代理配置无效，请重新设置或清除代理</string>
+    <string name="invalid_proxy">请输入有效的主机名或 IP，端口范围为 1 到 65535</string>
+    <string name="select_proxy_first">请先选择 HTTP 或 SOCKS 代理</string>
+    <string name="invalid_probe_url">请输入不含账号密码的 HTTP 或 HTTPS 地址</string>
+    <string name="testing_proxy">正在测试代理连通性…</string>
+    <string name="proxy_test_success">测试成功（%1$s），配置尚未保存</string>
+    <string name="proxy_test_failed">测试失败（%1$s），原配置保持不变</string>
+    <string name="proxy_saved">代理设置已保存</string>
+    <string name="proxy_save_failed">代理设置保存失败</string>
+    <string name="proxy_cleared">已清除代理，当前为直连模式</string>
+    <string name="source_disabled">该来源已停用，请切换来源或在源管理中重新启用</string>
+    <string name="source_toggle_failed">无法切换来源状态，请检查规则</string>
+    <string name="rule_too_large">规则不能超过 %1$d 个字符</string>
+    <string name="rule_import_failed">导入失败，请检查本地配置</string>
+    <string name="wallpaper_save_failed">壁纸保存失败，请选择可读取且不超过 %1$d MiB 的图片</string>
+    <string name="search_in_progress">已找到 %1$d 部影片，继续搜索…</string>
+    <string name="search_partial_failure">已显示 %1$d 部影片，其余结果加载失败</string>
+    <string name="mine_count">%1$d 部</string>
+    <string name="mine_total">共 %1$d 部</string>
+</resources>

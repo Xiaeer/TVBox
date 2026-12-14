@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 主题联动影院级暗色氛围渐变：随 16 套主题呈现同色系柔和光影，不刺眼、不抢海报 -->
+    <gradient
+        android:type="linear"
+        android:angle="135"
+        android:startColor="?attr/color_bg_start"
+        android:centerColor="?attr/color_bg_center"
+        android:endColor="?attr/color_bg_end" />
+</shape>

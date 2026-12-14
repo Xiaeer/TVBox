@@ -1,0 +1,281 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/color_32364E</item>
+        <item name="colorPrimaryDark">@color/color_32364E_40</item>
+        <item name="colorAccent">?attr/color_theme</item>
+        <!-- 暗色弹窗/Spinner 下拉背景 -->
+        <item name="android:colorBackground">@color/color_32364E</item>
+        <item name="android:colorBackgroundCacheHint">@color/color_32364E</item>
+        <item name="android:windowBackground">@color/black</item>
+        <item name="colorSurface">@color/color_32364E</item>
+        <!-- Spinner 下拉弹窗暗色 -->
+        <item name="android:popupMenuStyle">@style/PopupMenuDark</item>
+        <item name="android:dropDownListViewStyle">@style/DropDownListViewDark</item>
+        <item name="android:spinnerDropDownItemStyle">@style/SpinnerDropDownItemDark</item>
+        <!-- AlertDialog 暗色 -->
+        <item name="alertDialogTheme">@style/AlertDialogDark</item>
+    </style>
+
+    <!-- Spinner 下拉弹窗背景 -->
+    <style name="PopupMenuDark" parent="@android:style/Widget.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_dialog_rounded</item>
+    </style>
+
+    <style name="CategoryActionPopupAnimation">
+        <item name="android:windowEnterAnimation">@anim/popup_category_enter</item>
+        <item name="android:windowExitAnimation">@anim/popup_category_exit</item>
+    </style>
+
+    <style name="DropDownListViewDark" parent="@android:style/Widget.ListView.DropDown">
+        <item name="android:background">@color/color_dialog_bg</item>
+        <item name="android:listSelector">@drawable/bg_spinner_dropdown_selector</item>
+    </style>
+
+    <style name="SpinnerDropDownItemDark" parent="@android:style/Widget.DropDownItem.Spinner">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- AlertDialog 暗色毛玻璃圆角样式 -->
+    <style name="AlertDialogDark" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_alert_dialog_window</item>
+        <item name="android:colorBackground">@color/color_dialog_bg</item>
+        <item name="colorSurface">@color/color_dialog_bg</item>
+        <item name="colorPrimary">?attr/color_theme</item>
+        <item name="colorAccent">?attr/color_theme</item>
+        <item name="android:colorAccent">?attr/color_theme</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:listSelector">@drawable/bg_spinner_dropdown_selector</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item> <!-- 全屏即无通知栏 -->
+        <item name="android:windowContentOverlay">@null</item> <!-- 是否有遮盖 -->
+        <item name="windowNoTitle">true</item>
+        <!-- 默认主题颜色，确保 ?attr/color_theme 可用，避免崩溃 -->
+        <item name="color_theme">@color/color_theme</item>
+        <item name="color_theme_80">@color/color_theme_80</item>
+        <item name="color_theme_70">@color/color_theme_70</item>
+        <item name="color_theme_60">@color/color_theme_60</item>
+        <item name="color_theme_50">@color/color_theme_50</item>
+        <item name="color_theme_40">@color/color_theme_40</item>
+        <item name="color_theme_dark_70">@color/color_theme_dark_70</item>
+        <item name="color_bg_start">#FF16253A</item>
+        <item name="color_bg_center">#FF0F1624</item>
+        <item name="color_bg_end">#FF080B12</item>
+    </style>
+
+    <!-- Splash Screen theme. -->
+    <style name="AppTheme.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0E1119</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/splash_screen_icon</item>
+        <item name="windowSplashScreenAnimationDuration">200</item>
+
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+
+    <!-- Alternative Themes -->
+    <style name="NetfxTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#D81F26</item>
+        <item name="color_theme_80">#CCD81F26</item>
+        <item name="color_theme_70">#B3D81F26</item>
+        <item name="color_theme_60">#99D81F26</item>
+        <item name="color_theme_50">#80D81F26</item>
+        <item name="color_theme_40">#66D81F26</item>
+        <item name="color_theme_dark_70">#B38C1418</item>
+        <item name="color_bg_start">#FF2E1418</item>
+        <item name="color_bg_center">#FF180D11</item>
+        <item name="color_bg_end">#FF0B0709</item>
+    </style>
+
+    <style name="DoraeTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#18A2E7</item>
+        <item name="color_theme_80">#CC18A2E7</item>
+        <item name="color_theme_70">#B318A2E7</item>
+        <item name="color_theme_60">#9918A2E7</item>
+        <item name="color_theme_50">#8018A2E7</item>
+        <item name="color_theme_40">#6618A2E7</item>
+        <item name="color_theme_dark_70">#B3106D9C</item>
+        <item name="color_bg_start">#FF16253A</item>
+        <item name="color_bg_center">#FF0F1624</item>
+        <item name="color_bg_end">#FF080B12</item>
+    </style>
+
+    <style name="PepsiTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#004B93</item>
+        <item name="color_theme_80">#CC004B93</item>
+        <item name="color_theme_70">#B3004B93</item>
+        <item name="color_theme_60">#99004B93</item>
+        <item name="color_theme_50">#80004B93</item>
+        <item name="color_theme_40">#66004B93</item>
+        <item name="color_theme_dark_70">#B3002547</item>
+        <item name="color_bg_start">#FF12203B</item>
+        <item name="color_bg_center">#FF0C1425</item>
+        <item name="color_bg_end">#FF070A12</item>
+    </style>
+
+    <style name="NarutoTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#FF7439</item>
+        <item name="color_theme_80">#CCFF7439</item>
+        <item name="color_theme_70">#B3FF7439</item>
+        <item name="color_theme_60">#99FF7439</item>
+        <item name="color_theme_50">#80FF7439</item>
+        <item name="color_theme_40">#66FF7439</item>
+        <item name="color_theme_dark_70">#B3B35127</item>
+        <item name="color_bg_start">#FF2E1C13</item>
+        <item name="color_bg_center">#FF19110D</item>
+        <item name="color_bg_end">#FF0B0807</item>
+    </style>
+
+    <style name="MinionTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#FFD55E</item>
+        <item name="color_theme_80">#CCFFD55E</item>
+        <item name="color_theme_70">#B3FFD55E</item>
+        <item name="color_theme_60">#99FFD55E</item>
+        <item name="color_theme_50">#80FFD55E</item>
+        <item name="color_theme_40">#66FFD55E</item>
+        <item name="color_theme_dark_70">#B3B39542</item>
+        <item name="color_bg_start">#FF2B2413</item>
+        <item name="color_bg_center">#FF17140D</item>
+        <item name="color_bg_end">#FF0B0A07</item>
+    </style>
+
+    <style name="YagamiTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#FF2F70</item>
+        <item name="color_theme_80">#CCFF2F70</item>
+        <item name="color_theme_70">#B3FF2F70</item>
+        <item name="color_theme_60">#99FF2F70</item>
+        <item name="color_theme_50">#80FF2F70</item>
+        <item name="color_theme_40">#66FF2F70</item>
+        <item name="color_theme_dark_70">#B3B3204E</item>
+        <item name="color_bg_start">#FF2E1320</item>
+        <item name="color_bg_center">#FF190D14</item>
+        <item name="color_bg_end">#FF0B070A</item>
+    </style>
+
+    <style name="SakuraTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#FD9BDB</item>
+        <item name="color_theme_80">#CCFD9BDB</item>
+        <item name="color_theme_70">#B3FD9BDB</item>
+        <item name="color_theme_60">#99FD9BDB</item>
+        <item name="color_theme_50">#80FD9BDB</item>
+        <item name="color_theme_40">#66FD9BDB</item>
+        <item name="color_theme_dark_70">#B3B06B98</item>
+        <item name="color_bg_start">#FF2C1828</item>
+        <item name="color_bg_center">#FF181018</item>
+        <item name="color_bg_end">#FF0B080C</item>
+    </style>
+
+    <style name="EmeraldTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#00A86B</item>
+        <item name="color_theme_80">#CC00A86B</item>
+        <item name="color_theme_70">#B300A86B</item>
+        <item name="color_theme_60">#9900A86B</item>
+        <item name="color_theme_50">#8000A86B</item>
+        <item name="color_theme_40">#6600A86B</item>
+        <item name="color_theme_dark_70">#B300764B</item>
+        <item name="color_bg_start">#FF112A22</item>
+        <item name="color_bg_center">#FF0C1815</item>
+        <item name="color_bg_end">#FF070C0A</item>
+    </style>
+
+    <style name="TealTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#00B8A9</item>
+        <item name="color_theme_80">#CC00B8A9</item>
+        <item name="color_theme_70">#B300B8A9</item>
+        <item name="color_theme_60">#9900B8A9</item>
+        <item name="color_theme_50">#8000B8A9</item>
+        <item name="color_theme_40">#6600B8A9</item>
+        <item name="color_theme_dark_70">#B3008176</item>
+        <item name="color_bg_start">#FF102A29</item>
+        <item name="color_bg_center">#FF0B1819</item>
+        <item name="color_bg_end">#FF070C0D</item>
+    </style>
+
+    <style name="CyanTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#00BCD4</item>
+        <item name="color_theme_80">#CC00BCD4</item>
+        <item name="color_theme_70">#B300BCD4</item>
+        <item name="color_theme_60">#9900BCD4</item>
+        <item name="color_theme_50">#8000BCD4</item>
+        <item name="color_theme_40">#6600BCD4</item>
+        <item name="color_theme_dark_70">#B3008494</item>
+        <item name="color_bg_start">#FF112833</item>
+        <item name="color_bg_center">#FF0C171E</item>
+        <item name="color_bg_end">#FF070B0F</item>
+    </style>
+
+    <style name="IndigoTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#5C6BC0</item>
+        <item name="color_theme_80">#CC5C6BC0</item>
+        <item name="color_theme_70">#B35C6BC0</item>
+        <item name="color_theme_60">#995C6BC0</item>
+        <item name="color_theme_50">#805C6BC0</item>
+        <item name="color_theme_40">#665C6BC0</item>
+        <item name="color_theme_dark_70">#B3414B86</item>
+        <item name="color_bg_start">#FF1B1F38</item>
+        <item name="color_bg_center">#FF111424</item>
+        <item name="color_bg_end">#FF080A12</item>
+    </style>
+
+    <style name="PurpleTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#8E44AD</item>
+        <item name="color_theme_80">#CC8E44AD</item>
+        <item name="color_theme_70">#B38E44AD</item>
+        <item name="color_theme_60">#998E44AD</item>
+        <item name="color_theme_50">#808E44AD</item>
+        <item name="color_theme_40">#668E44AD</item>
+        <item name="color_theme_dark_70">#B3632F79</item>
+        <item name="color_bg_start">#FF261633</item>
+        <item name="color_bg_center">#FF150E1E</item>
+        <item name="color_bg_end">#FF0A080F</item>
+    </style>
+
+    <style name="VioletTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#7C4DFF</item>
+        <item name="color_theme_80">#CC7C4DFF</item>
+        <item name="color_theme_70">#B37C4DFF</item>
+        <item name="color_theme_60">#997C4DFF</item>
+        <item name="color_theme_50">#807C4DFF</item>
+        <item name="color_theme_40">#667C4DFF</item>
+        <item name="color_theme_dark_70">#B35736B3</item>
+        <item name="color_bg_start">#FF22183A</item>
+        <item name="color_bg_center">#FF130E23</item>
+        <item name="color_bg_end">#FF090811</item>
+    </style>
+
+    <style name="AmberTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#FFB300</item>
+        <item name="color_theme_80">#CCFFB300</item>
+        <item name="color_theme_70">#B3FFB300</item>
+        <item name="color_theme_60">#99FFB300</item>
+        <item name="color_theme_50">#80FFB300</item>
+        <item name="color_theme_40">#66FFB300</item>
+        <item name="color_theme_dark_70">#B3B37D00</item>
+        <item name="color_bg_start">#FF2C2111</item>
+        <item name="color_bg_center">#FF18130C</item>
+        <item name="color_bg_end">#FF0B0907</item>
+    </style>
+
+    <style name="WineTheme" parent="AppTheme.NoActionBar">
+        <item name="color_theme">#9C274F</item>
+        <item name="color_theme_80">#CC9C274F</item>
+        <item name="color_theme_70">#B39C274F</item>
+        <item name="color_theme_60">#999C274F</item>
+        <item name="color_theme_50">#809C274F</item>
+        <item name="color_theme_40">#669C274F</item>
+        <item name="color_theme_dark_70">#B36D1B37</item>
+        <item name="color_bg_start">#FF2C131E</item>
+        <item name="color_bg_center">#FF170C12</item>
+        <item name="color_bg_end">#FF0A0709</item>
+    </style>
+
+</resources>

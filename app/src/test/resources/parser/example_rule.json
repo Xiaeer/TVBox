@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "name": "示例站点",
+  "baseUrl": "https://api.example.com",
+  "headers": {"Referer": "https://www.example.com/"},
+  "computed": {
+    "time": {"script": "return String(ctx.timestamp);"}
+  },
+  "defaultQuery": {"time": "{computed.time}"},
+  "categories": {
+    "static": [{"id": "1", "name": "电影"}]
+  },
+  "browse": {
+    "request": {
+      "method": "GET",
+      "path": "/list/{categoryId}/{filter.area}/{page}/{pageSize}",
+      "query": {"order": "{filter.sort}"}
+    },
+    "response": {
+      "itemsPath": "$.data.list",
+      "totalPath": "$.data.total",
+      "fields": {
+        "id": {"path": "$.id", "required": true},
+        "title": {"path": "$.name", "required": true},
+        "cover": {"path": "$.pic", "prefix": "https://img.example.com/"},
+        "year": {"path": "$.year"},
+        "mediaType": {"path": "$.type"}
+      }
+    },
+    "pagination": {"pageStart": 1, "pageSize": 30}
+  },
+  "detail": {
+    "request": {"method": "GET", "path": "/detail/{vodId}"},
+    "dataPath": "$.data",
+    "fields": {
+      "id": {"path": "$.id", "required": true},
+      "title": {"path": "$.name", "required": true}
+    },
+    "episodes": {
+      "itemsPath": "$.urls",
+      "title": {"path": "$.title"},
+      "url": {"path": "$.url", "required": true}
+    }
+  },
+  "filters": [
+    {
+      "key": "area",
+      "label": "地区",
+      "defaultValue": "0",
+      "options": [{"label": "全部", "value": "0"}]
+    },
+    {
+      "key": "sort",
+      "label": "排序",
+      "defaultValue": "update",
+      "options": [{"label": "最新", "value": "update"}]
+    }
+  ],
+  "mappings": {"mediaType": {"1": "movie", "2": "series"}}
+}

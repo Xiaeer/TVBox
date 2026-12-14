@@ -1,0 +1,55 @@
+# Private data and machine-specific settings
+/local/
+/local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+signing.properties
+google-services.json
+
+# Keep private rules, request captures and response samples out of Git
+default_source.json
+/docs/source-rule-research/
+*.har
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Gradle, Android Studio and native builds
+.gradle/
+# Keep the local Android Studio daemon JDK selection machine-specific.
+/gradle/gradle-daemon-jvm.properties
+.kotlin/
+.idea/
+*.iml
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+/app/release/
+/app/debug/
+/app/personal/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.hprof
+
+# Local tools and diagnostics
+.agents/
+.codex/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+screen.png
+*.png.bak
+tvbox_logs.txt

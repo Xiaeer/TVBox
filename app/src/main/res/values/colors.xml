@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Main Theme (Dorae Blue) -->
+    <color name="color_theme">#18A2E7</color>
+    <color name="color_theme_80">#CC18A2E7</color>
+    <color name="color_theme_70">#B318A2E7</color>
+    <color name="color_theme_60">#9918A2E7</color>
+    <color name="color_theme_50">#8018A2E7</color>
+    <color name="color_theme_40">#6618A2E7</color>
+    <!-- Main Dialog Button BG -->
+    <color name="color_theme_dark_70">#B3106D9C</color>
+
+    <!-- Legacy / Neutral Dark Surfaces -->
+    <color name="color_32364E">#1A1E2B</color>
+    <color name="color_32364E_40">#661A1E2B</color>
+
+    <!-- Unified Cinema Glass Surface Tokens -->
+    <color name="color_dialog_bg">#F5151924</color>
+    <color name="color_dialog_input">#1AFFFFFF</color>
+    <color name="surface_placeholder">#181C28</color>
+    <color name="surface_card">#14FFFFFF</color>
+    <color name="surface_card_hover">#22FFFFFF</color>
+    <color name="surface_card_selected">#2BFFFFFF</color>
+    <color name="surface_panel">#12FFFFFF</color>
+    <color name="border_subtle">#1EFFFFFF</color>
+    <color name="border_medium">#33FFFFFF</color>
+    <color name="border_focus_rim">#99FFFFFF</color>
+
+    <!-- Text Hierarchy -->
+    <color name="text_primary">#F5FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_tertiary">#80FFFFFF</color>
+    <color name="text_hint">#59FFFFFF</color>
+
+    <!-- Semantic Status -->
+    <color name="status_success">#34D399</color>
+    <color name="status_danger">#F87171</color>
+    <color name="status_danger_bg">#24EF4444</color>
+    <color name="status_danger_border">#4DF87171</color>
+    <color name="status_danger_focus">#D9DC2626</color>
+
+    <!-- White Alpha Tokens -->
+    <color name="color_FFFFFF_70">#B3FFFFFF</color>
+</resources>

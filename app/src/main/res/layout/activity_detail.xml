@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootDetail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0A0C12">
+
+    <!-- 全局主调色背景层 -->
+    <View
+        android:id="@+id/vMainColorBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_main_gradient" />
+
+    <!-- 封面背景：从屏幕顶部水平中点开始，向右延伸到屏幕边缘，高度填满 -->
+    <com.xiaeer.tvbox.ui.view.FadeEdgeImageView
+        android:id="@+id/ivDetailBg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:alpha="0"
+        android:contentDescription="@string/app_name"
+        android:scaleType="centerCrop" />
+
+    <!-- 主内容区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <!-- 顶部信息区：左侧视频预览 + 右侧信息 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="48dp"
+            android:paddingTop="28dp"
+            android:paddingEnd="48dp"
+            android:paddingBottom="14dp">
+
+            <!-- 左侧：视频预览（宽度占父容器一半，高度按 16:9 固定比例） -->
+            <FrameLayout
+                android:id="@+id/previewContainer"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginEnd="26dp"
+                android:background="@drawable/bg_preview_container"
+                android:clickable="true"
+                android:elevation="8dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:foreground="@drawable/bg_preview_focus"
+                app:layout_constraintDimensionRatio="16:9"
+                app:layout_constraintEnd_toStartOf="@+id/rightInfoPanel"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.media3.ui.PlayerView
+                    android:id="@+id/playerViewPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    app:resize_mode="fit"
+                    app:surface_type="surface_view"
+                    app:use_artwork="true"
+                    app:use_controller="false" />
+
+                <LinearLayout
+                    android:id="@+id/previewPlaceholder"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_preview_placeholder"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <ProgressBar
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginBottom="10dp"
+                        android:indeterminateTint="?attr/color_theme" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/preview_loading_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvPreviewEpisodeHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvPreviewFullscreenHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_preview_hint_pill"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/preview_fullscreen_hint"
+                    android:textColor="#E6FFFFFF"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+            <!-- 右侧：影视信息 -->
+            <LinearLayout
+                android:id="@+id/rightInfoPanel"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="@+id/previewContainer"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@+id/previewContainer"
+                app:layout_constraintTop_toTopOf="@+id/previewContainer">
+
+                <!-- 标题 -->
+                <TextView
+                    android:id="@+id/tvDetailTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+
+                <!-- 年份 · 地区 · 全集数 -->
+                <TextView
+                    android:id="@+id/tvDetailMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <!-- 影视信息 + 简介玻璃卡片（自适应中间高度，永不挤压按钮） -->
+                <LinearLayout
+                    android:id="@+id/infoContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_info_rounded"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="9dp"
+                    android:visibility="invisible">
+
+                    <!-- 影视信息：导演/主演 -->
+                    <TextView
+                        android:id="@+id/tvDetailInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="2"
+                        android:textColor="#E0FFFFFF"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:id="@+id/vDetailInfoDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="#1AFFFFFF" />
+
+                    <!-- 简介 -->
+                    <TextView
+                        android:id="@+id/tvDetailSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="3"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+                <!-- 全屏按钮 + 收藏按钮 + 自动连播开关 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnFullscreen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/btn_transparent_rounded"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/ic_play_filled"
+                        android:drawablePadding="7dp"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="18dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/fullscreen_play"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnFavorite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/btn_favorite_state"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/ic_favorite_outline"
+                        android:drawablePadding="7dp"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="17dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/favorite"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="14.5sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnAutoNext"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:background="@drawable/btn_favorite_state"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/ic_auto_next"
+                        android:drawablePadding="7dp"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="16dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/auto_next_on"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="14.5sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 标签栏（剧集列表、花絮等，可扩展） -->
+        <HorizontalScrollView
+            android:id="@+id/hsvTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="48dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="48dp"
+            android:paddingBottom="4dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/llTabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal" />
+
+        </HorizontalScrollView>
+
+        <!-- 选集内容区：第一行集数列表 + 第二行集数范围 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="20dp">
+
+            <!-- 第一行：具体集数列表（横向滚动） -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEpisodes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:paddingStart="48dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="48dp"
+                android:paddingBottom="6dp"
+                android:scrollbars="none" />
+
+            <!-- 第二行：集数范围（横向滚动） -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEpisodeRanges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:paddingStart="48dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="48dp"
+                android:paddingBottom="6dp"
+                android:scrollbars="none" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 全屏播放覆盖层（默认隐藏，全屏时把 playerViewPreview 移到这里） -->
+    <FrameLayout
+        android:id="@+id/fullscreenContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        android:visibility="gone" />
+
+</FrameLayout>

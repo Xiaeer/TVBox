@@ -1,0 +1,1 @@
+{"code":0,"data":{"total":25,"data":[{"type":"vod","list":[{"id":1,"name":"免费影片","pic":"free.jpg","year":"2024","typeId1":1,"vip":false,"remarks":"HD"},{"id":2,"name":"会员影片","pic":"vip.jpg","year":"2024","typeId1":1,"vip":true}]}]},"msg":"ok"}

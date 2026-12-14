@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 无本地历史封面时用于「动态封面」实时预览的模拟彩色电影海报光影 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#FF1F5D73"
+                android:endColor="#FF1A1E3D"
+                android:startColor="#FF3BA69E"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.72"
+                android:centerY="0.32"
+                android:endColor="#00000000"
+                android:gradientRadius="160dp"
+                android:startColor="#88FF9E64"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

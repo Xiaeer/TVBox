@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_gradient"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:context=".ui.MainActivity">
+
+    <LinearLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="48dp"
+        android:paddingEnd="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ivAppLogo"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="marquee"
+            android:focusable="false"
+            android:gravity="start|center_vertical"
+            android:letterSpacing="0.02"
+            android:singleLine="true"
+            android:text="@string/app_name"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/tvWifi"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/button_dialog_vod"
+            android:clickable="true"
+            android:contentDescription="@string/network_status"
+            android:focusable="true"
+            android:nextFocusDown="@id/mGridViewCategory"
+            android:nextFocusLeft="@id/tvWifi"
+            android:nextFocusRight="@id/tvFind"
+            android:padding="10dp"
+            android:src="@drawable/hm_wifi_no" />
+
+        <ImageView
+            android:id="@+id/tvFind"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/button_dialog_vod"
+            android:clickable="true"
+            android:contentDescription="@string/action_search"
+            android:focusable="true"
+            android:nextFocusDown="@id/mGridViewCategory"
+            android:nextFocusLeft="@id/tvWifi"
+            android:nextFocusRight="@id/tvStyle"
+            android:padding="10dp"
+            android:src="@drawable/hm_search" />
+
+        <ImageView
+            android:id="@+id/tvStyle"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/button_dialog_vod"
+            android:clickable="true"
+            android:contentDescription="@string/switch_source"
+            android:focusable="true"
+            android:nextFocusDown="@id/mGridViewCategory"
+            android:nextFocusLeft="@id/tvFind"
+            android:nextFocusRight="@id/tvDrawer"
+            android:padding="10dp"
+            android:src="@drawable/hm_left_right" />
+
+        <ImageView
+            android:id="@+id/tvDrawer"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/button_dialog_vod"
+            android:clickable="true"
+            android:contentDescription="@string/function_menu"
+            android:focusable="true"
+            android:nextFocusDown="@id/mGridViewCategory"
+            android:nextFocusLeft="@id/tvStyle"
+            android:nextFocusRight="@id/tvMenu"
+            android:padding="10dp"
+            android:src="@drawable/hm_drawer" />
+
+        <ImageView
+            android:id="@+id/tvMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/button_dialog_vod"
+            android:clickable="true"
+            android:contentDescription="@string/settings"
+            android:focusable="true"
+            android:nextFocusDown="@id/mGridViewCategory"
+            android:nextFocusLeft="@id/tvDrawer"
+            android:nextFocusRight="@id/tvMenu"
+            android:padding="10dp"
+            android:src="@drawable/hm_settings" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="14dp"
+            android:background="@color/border_subtle"
+            android:focusable="false" />
+
+        <TextClock
+            android:id="@+id/tvDate"
+            android:format12Hour="MM-dd HH:mm"
+            android:format24Hour="MM-dd HH:mm"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:fontFeatureSettings="tnum"
+            android:gravity="end|center_vertical"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="12-10 23:43" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topLayout">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="6dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="48dp"
+            android:paddingEnd="48dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mGridViewCategory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvCategoryFilterStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_badge_theme"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/filters_applied"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCategoryEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="48dp"
+            android:background="@drawable/bg_glass_card"
+            android:paddingStart="28dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="28dp"
+            android:paddingBottom="16dp"
+            android:text="@string/categories_load_failed"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/mViewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
